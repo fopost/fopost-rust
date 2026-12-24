@@ -4,6 +4,8 @@ All notable changes to the `fopost` crate are documented here.
 
 ## Unreleased
 
+## 0.4.0 - 2026-12-25
+
 ### Added
 
 - `Platform::LinkedinPage`.
@@ -48,46 +50,6 @@ All notable changes to the `fopost` crate are documented here.
 - `ConversionEvent` gains `event_id`, `action_source` (`ActionSource`), `source_url`,
   `external_id`, `client_ip_address`, `client_user_agent`, `click_id`, `browser_id` and
   `content_ids`, with builders for each.
-
-### Changed
-
-- `posts().validate_import` and `posts().commit_import` take an `accounts: &[&str]` argument
-  (account ids or platform names), sent comma-separated and applied to every CSV row whose
-  own `accounts` cell is empty. Pass `&[]` to send none.
-- `upload_conversions` returns `ConversionUploadResult` (`id`, `accepted`, `event_count`,
-  `replayed`) instead of the bare accepted count. `ConversionsAccepted` is a deprecated alias
-  of the new type.
-
-### Removed
-
-- `platform`, `state` and `q` on `ListInbox`, `ListInboxThreads` and
-  `ListInboxConversations` (with their `platform`, `state` and `search` builders), and
-  `InboxSort::Unanswered`. The API no longer accepts them on the inbox lists; use `status` and
-  `account`. `account_id: Option<String>` is now `account_ids: Vec<String>`.
-- `blog()` and the retired `/v1/blog/*` endpoints it wrapped (settings, website secret and
-  test, destinations, keywords, articles), with every `Blog*` model and parameter type and the
-  `WebhookEvent::ArticlePublished` and `WebhookEvent::ArticleTest` variants. Articles are
-  ordinary posts now; `blogs()` (remote articles on a connected site) is unchanged.
-- On `ads()`: the account tree (`tree`), the campaign, ad set and network ad calls
-  (`create_campaign`, `campaign`, `update_campaign`, `delete_campaign`, `duplicate_campaign`,
-  `create_ad_set`, `ad_set`, `update_ad_set`, `delete_ad_set`, `duplicate_ad_set`,
-  `create_network_ad`, `network_ad`, `update_network_ad`, `delete_network_ad`,
-  `duplicate_network_ad`), the creative library (`creatives`, `create_creative`, `creative`,
-  `delete_creative`), product catalogs with their products, feeds and product sets, and the Ad
-  Library (`library`), with their models. The API no longer serves these endpoints. Boosts,
-  standalone ads (`/ads/{id}`), `set_statuses`, audiences, lead forms and insights are
-  unchanged, and `CreateAd` still takes `product_set_id` for the `Sales` goal.
-- On `google_ads()`: keywords, keyword ideas and metrics, search terms, negative keyword lists,
-  assets, Performance Max asset groups, recommendations and the optimization score, with their
-  models. Bid strategies, the ad schedule, Local Services leads, conversions and `query` are
-  unchanged.
-- `ads().providers()` no longer reports the `creatives`, `catalogs`, `adLibrary` and
-  `smartPlus` capabilities.
-
-## 0.4.0 - 2026-10-18
-
-### Added
-
 - `client.queue()` wraps the posting queue: `slots`, `create_slot`, `update_slot`,
   `delete_slot`, `next` and `preview`. `CreatePost::queue()` and `UpdatePost::queue()` send
   `schedule: "queue"` so the API picks the next free slot (`PostSchedule`). A changed or
@@ -105,15 +67,6 @@ All notable changes to the `fopost` crate are documented here.
   versions (`AutomationVersion`, `AutomationVersionDetail`, `WorkflowGraph`).
 - `analytics().inbox` reads `GET /analytics/inbox`: totals, deltas, the daily series, volume
   by platform, type and account, response-time buckets and the weekday-hour heatmap.
-
-### Fixed
-
-- `accounts().delete_discord_message` now returns `()`: the API answers 204 with no body,
-  so decoding a `DiscordAck` always failed.
-
-
-### Added
-
 - `accounts().reddit_subreddits`, `reddit_subreddit_rules`, `reddit_flairs` and
   `set_reddit_default_subreddit` read a Reddit account's destinations and pick its default;
   `validate().subreddit` checks a subreddit before posting, and `inbox().vote` casts a vote
@@ -155,6 +108,12 @@ All notable changes to the `fopost` crate are documented here.
 
 ### Changed
 
+- `posts().validate_import` and `posts().commit_import` take an `accounts: &[&str]` argument
+  (account ids or platform names), sent comma-separated and applied to every CSV row whose
+  own `accounts` cell is empty. Pass `&[]` to send none.
+- `upload_conversions` returns `ConversionUploadResult` (`id`, `accepted`, `event_count`,
+  `replayed`) instead of the bare accepted count. `ConversionsAccepted` is a deprecated alias
+  of the new type.
 - `client.blog()` matches the live API contract: the workspace travels as `workspace_id` on
   the query string, single objects decode bare and lists from `{data}`, and every response
   model reads snake_case. `BlogWebsiteTest` now carries `http_status` (what the website
@@ -171,5 +130,33 @@ All notable changes to the `fopost` crate are documented here.
 
 ### Removed
 
+- `platform`, `state` and `q` on `ListInbox`, `ListInboxThreads` and
+  `ListInboxConversations` (with their `platform`, `state` and `search` builders), and
+  `InboxSort::Unanswered`. The API no longer accepts them on the inbox lists; use `status` and
+  `account`. `account_id: Option<String>` is now `account_ids: Vec<String>`.
+- `blog()` and the retired `/v1/blog/*` endpoints it wrapped (settings, website secret and
+  test, destinations, keywords, articles), with every `Blog*` model and parameter type and the
+  `WebhookEvent::ArticlePublished` and `WebhookEvent::ArticleTest` variants. Articles are
+  ordinary posts now; `blogs()` (remote articles on a connected site) is unchanged.
+- On `ads()`: the account tree (`tree`), the campaign, ad set and network ad calls
+  (`create_campaign`, `campaign`, `update_campaign`, `delete_campaign`, `duplicate_campaign`,
+  `create_ad_set`, `ad_set`, `update_ad_set`, `delete_ad_set`, `duplicate_ad_set`,
+  `create_network_ad`, `network_ad`, `update_network_ad`, `delete_network_ad`,
+  `duplicate_network_ad`), the creative library (`creatives`, `create_creative`, `creative`,
+  `delete_creative`), product catalogs with their products, feeds and product sets, and the Ad
+  Library (`library`), with their models. The API no longer serves these endpoints. Boosts,
+  standalone ads (`/ads/{id}`), `set_statuses`, audiences, lead forms and insights are
+  unchanged, and `CreateAd` still takes `product_set_id` for the `Sales` goal.
+- On `google_ads()`: keywords, keyword ideas and metrics, search terms, negative keyword lists,
+  assets, Performance Max asset groups, recommendations and the optimization score, with their
+  models. Bid strategies, the ad schedule, Local Services leads, conversions and `query` are
+  unchanged.
+- `ads().providers()` no longer reports the `creatives`, `catalogs`, `adLibrary` and
+  `smartPlus` capabilities.
 - **Breaking:** `BlogSettings::auto_publish`, `UpdateBlogSettings::auto_publish` and its
   builder method. Every article now goes through `submit_article` before it publishes.
+
+### Fixed
+
+- `accounts().delete_discord_message` now returns `()`: the API answers 204 with no body,
+  so decoding a `DiscordAck` always failed.
