@@ -6,6 +6,7 @@ All notable changes to the `fopost` crate are documented here.
 
 ### Added
 
+- `Platform::LinkedinPage`.
 - `designs()` (scope `posts`): `list`, `create`, `get`, `update`, `delete`, `versions`,
   `restore_version`, `duplicate`, `export`, `bulk`, `posts`, `text_to_slides` and `from_post`.
   The editor document travels as `DesignDocument`, a thin wrapper over `serde_json::Value`.

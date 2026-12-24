@@ -67,6 +67,7 @@ string_enum! {
     pub enum Platform {
         Twitter => "twitter",
         Linkedin => "linkedin",
+        LinkedinPage => "linkedin-page",
         Facebook => "facebook",
         Instagram => "instagram",
         InstagramBusiness => "instagram-business",
