@@ -57,6 +57,7 @@ fn a_field_the_sdk_does_not_model_is_ignored_rather_than_fatal() {
 fn known_values_round_trip_through_their_wire_spelling() {
     assert_eq!(Platform::InstagramBusiness.as_str(), "instagram-business");
     assert_eq!(Platform::from("google-business"), Platform::GoogleBusiness);
+    assert_eq!(Platform::from("linkedin-page"), Platform::LinkedinPage);
     assert_eq!(
         serde_json::to_string(&PostStatus::PartiallyFailed).unwrap(),
         "\"partially_failed\""
